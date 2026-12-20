@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Cliente</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Portal de Cliente</h1>
+            <a href="index.html" class="btn btn-primary" style="width: auto;">Volver</a>
+        </div>
+        
+        <div id="mensajes" class="mensajes"></div>
+
+        <div class="row">
+            <!-- Formulario para Agendar -->
+            <div class="col">
+                <div class="card">
+                    <h2>Agendar Nueva Cita</h2>
+                    <form id="form-cita-cliente">
+                        <div class="form-group">
+                            <label for="cliente-nombre">Su Nombre:</label>
+                            <input type="text" id="cliente-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cliente-telefono">Su Teléfono:</label>
+                            <input type="text" id="cliente-telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cita-barbero">Seleccione Barbero:</label>
+                            <select id="cita-barbero" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cita-servicio">Seleccione Servicio:</label>
+                            <select id="cita-servicio" required>
+                                <option value="">Cargando...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cita-fecha">Fecha:</label>
+                            <input type="date" id="cita-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cita-hora">Hora:</label>
+                            <input type="time" id="cita-hora" required>
+                        </div>
+                        <button type="submit" class="btn btn-success" style="width: 100%;">Agendar Cita</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Formulario para Consultar -->
+            <div class="col">
+                <div class="card">
+                    <h2>Consultar Cita</h2>
+                    <p>Ingrese su clave única para ver el estado de su cita.</p>
+                    <form id="form-consultar-cita">
+                        <div class="form-group">
+                            <label for="clave-consulta">Clave de Consulta:</label>
+                            <input type="text" id="clave-consulta" placeholder="Ej. ABC123D" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Buscar Cita</button>
+                    </form>
+
+                    <div id="resultado-consulta" style="margin-top: 20px; display: none;">
+                        <h3>Detalles de la Cita:</h3>
+                        <p><strong>Cliente:</strong> <span id="res-cliente"></span></p>
+                        <p><strong>Barbero:</strong> <span id="res-barbero"></span></p>
+                        <p><strong>Servicio:</strong> <span id="res-servicio"></span></p>
+                        <p><strong>Fecha:</strong> <span id="res-fecha"></span></p>
+                        <p><strong>Hora:</strong> <span id="res-hora"></span></p>
+                        <p><strong>Estado:</strong> <span id="res-estado" class="badge"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>

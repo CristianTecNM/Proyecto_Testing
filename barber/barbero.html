@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Barbero</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Portal de Barbero</h1>
+            <div>
+                <button id="btn-logout" class="btn btn-warning" style="display:none;" onclick="cerrarSesion()">Cerrar Sesión</button>
+                <a href="index.html" class="btn btn-primary" style="width: auto;">Volver a Inicio</a>
+            </div>
+        </div>
+        
+        <div id="mensajes" class="mensajes"></div>
+
+        <!-- Sección de Login -->
+        <div id="seccion-login" class="card" style="max-width: 400px; margin: 0 auto;">
+            <h2>Iniciar Sesión</h2>
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="login-usuario">Usuario:</label>
+                    <input type="text" id="login-usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar</button>
+            </form>
+        </div>
+
+        <!-- Panel del Barbero -->
+        <div id="seccion-panel" style="display: none;">
+            <div class="card">
+                <h2>Mis Citas <span id="nombre-barbero-span" style="color:var(--accent-color);"></span></h2>
+                <div class="table-responsive">
+                    <table id="tabla-citas-barbero">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Servicio</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>

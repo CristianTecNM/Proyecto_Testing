@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Administrador</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Portal de Administrador</h1>
+            <div>
+                <button id="btn-logout-admin" class="btn btn-warning" style="display:none;" onclick="cerrarSesionAdmin()">Cerrar Sesión</button>
+                <a href="index.html" class="btn btn-primary" style="width: auto;">Volver a Inicio</a>
+            </div>
+        </div>
+        
+        <div id="mensajes-admin" class="mensajes"></div>
+
+        <!-- Sección de Login Administrador -->
+        <div id="seccion-login-admin" class="card" style="max-width: 400px; margin: 0 auto;">
+            <h2>Acceso Administrador</h2>
+            <form id="form-login-admin">
+                <div class="form-group">
+                    <label for="login-admin-usuario">Usuario:</label>
+                    <input type="text" id="login-admin-usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-admin-password">Contraseña:</label>
+                    <input type="password" id="login-admin-password" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" required>
+                </div>
+                <button type="submit" class="btn btn-danger" style="width: 100%;">Ingresar</button>
+            </form>
+        </div>
+
+        <!-- Panel del Administrador (Oculto inicialmente) -->
+        <div id="seccion-panel-admin" style="display: none;">
+            <div class="row">
+
+                <!-- Formulario Crear Barbero -->
+                <div class="col">
+                    <div class="card">
+                        <h2>Agregar Nuevo Barbero</h2>
+                        <form id="form-crear-barbero">
+                            <div class="form-group">
+                                <label for="barbero-nombre">Nombre Real:</label>
+                                <input type="text" id="barbero-nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="barbero-especialidad">Especialidad:</label>
+                                <input type="text" id="barbero-especialidad" placeholder="Ej. Corte Clásico" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="barbero-usuario">Usuario de acceso:</label>
+                                <input type="text" id="barbero-usuario" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="barbero-password">Contraseña:</label>
+                                <input type="text" id="barbero-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-success" style="width: 100%;">Crear Barbero</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Formulario Crear Servicio -->
+                <div class="col">
+                    <div class="card">
+                        <h2>Agregar Nuevo Servicio</h2>
+                        <form id="form-crear-servicio">
+                            <div class="form-group">
+                                <label for="servicio-nombre">Nombre del Servicio:</label>
+                                <input type="text" id="servicio-nombre" placeholder="Ej. Corte y Barba" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="servicio-precio">Precio:</label>
+                                <input type="text" id="servicio-precio" placeholder="Ej. 150.00" required>
+                            </div>
+                            <div style="margin-top:20px;">
+                                <button type="submit" class="btn btn-success" style="width: 100%;">Crear Servicio</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
